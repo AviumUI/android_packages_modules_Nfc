@@ -187,6 +187,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+import org.avium.nfc.ExtNfcDispatchManager;
+
 public class NfcService implements DeviceHostListener, ForegroundUtils.Callback {
     static final boolean DBG = NfcProperties.debug_enabled().orElse(true);
     static final boolean VDBG = NfcProperties.verbose_debug_enabled().orElse(false);
@@ -226,6 +228,9 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
     static final byte[] T4T_NFCEE_CC_FILE_ID = {(byte) (0xE1), (byte) (0x03)};
     public static final int T4T_NFCEE_MAPPING_VERSION_2_0 = 0x20;
     @VisibleForTesting public static final int WAIT_FOR_OEM_ALLOW_BOOT_TIMEOUT_MS = 5_000;
+
+    // Ext add
+    private ExtNfcDispatchManager mExtNfcDispatchManager;
 
     static final int MSG_NDEF_TAG = 0;
     // Previously used: MSG_LLCP_LINK_ACTIVATION = 1
@@ -1415,6 +1420,13 @@ public class NfcService implements DeviceHostListener, ForegroundUtils.Callback 
         mStatsdUtils = mNfcInjector.getStatsdUtils();
 
         mNfcBroadcastHandler = new Handler(mNfcInjector.getNfcBroadcastLooper());
+
+        // Ext add
+        mExtNfcDispatchManager = new ExtNfcDispatchManager(mContext);
+        if (mNfcDispatcher != null) {
+            mNfcDispatcher.setExtNfcDispatchManager(mExtNfcDispatchManager);
+        }
+        Log.d("ExtNfcAdd", "init");
 
         // Listen for work profile adds or removes.
         IntentFilter managedProfileFilter = new IntentFilter();

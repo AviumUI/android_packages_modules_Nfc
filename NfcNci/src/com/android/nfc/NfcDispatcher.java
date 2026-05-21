@@ -76,6 +76,8 @@ import com.android.nfc.RegisteredComponentCache.ComponentInfo;
 import com.android.nfc.handover.HandoverDataParser;
 import com.android.nfc.handover.PeripheralHandoverService;
 
+import org.avium.nfc.ExtNfcDispatchManager;
+
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -129,6 +131,7 @@ class NfcDispatcher {
     private boolean mIsTagAppPrefSupported;
 
     INfcOemExtensionCallback mNfcOemExtensionCallback;
+    private ExtNfcDispatchManager mExtNfcDispatchManager;
 
     NfcDispatcher(
             Context context,
@@ -802,6 +805,10 @@ class NfcDispatcher {
      *   <li />DISPATCH_UNLOCK if the tag was used to unlock the device
      * </ul>
      */
+    void setExtNfcDispatchManager(ExtNfcDispatchManager manager) {
+        mExtNfcDispatchManager = manager;
+    }
+
     public int dispatchTag(Tag tag) {
         PendingIntent overrideIntent;
         IntentFilter[] overrideFilters;
@@ -901,6 +908,22 @@ class NfcDispatcher {
                     || !(Arrays.asList(provisioningMimes).contains(ndefMimeType))) {
                 Log.e(TAG, "dispatchTag: Dropping NFC intent in provisioning mode.");
                 return DISPATCH_FAIL;
+            }
+        }
+
+        if (!provisioningOnly && message != null && mExtNfcDispatchManager != null) {
+            Bundle customDispatchBundle = new Bundle();
+            if (mExtNfcDispatchManager.match(tag, message, customDispatchBundle)) {
+                Intent extIntent = new Intent(NfcAdapter.ACTION_NDEF_DISCOVERED);
+                extIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                extIntent.putExtra(NfcAdapter.EXTRA_TAG, tag);
+                extIntent.putExtra(
+                        NfcAdapter.EXTRA_NDEF_MESSAGES, new NdefMessage[] {message});
+                extIntent.putExtra(NfcAdapter.EXTRA_ID, tag.getId());
+                if (mExtNfcDispatchManager.tryDirectDispatch(extIntent, customDispatchBundle)) {
+                    if (DBG) Log.i(TAG, "dispatchTag: matched ExtNfcDispatchManager");
+                    return screenUnlocked ? DISPATCH_UNLOCK : DISPATCH_SUCCESS;
+                }
             }
         }
 
