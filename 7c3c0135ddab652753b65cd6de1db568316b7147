@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec9ff30_17d153c0",
+        "filename": "NfcNci/com.android.nfc.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:26Z",
+      "side": 1,
+      "message": "INTERACT_ACROSS_USERS_FULL 属于 signature 级权限而非 privileged 权限，不应写入 privapp-permissions 白名单；同时 ExtNfcDispatchManager 仅按当前进程用户缓存组件却以 UserHandle.CURRENT 启动 Activity，多用户场景行为不一致。",
+      "revId": "7c3c0135ddab652753b65cd6de1db568316b7147",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2392bf_aad919dc",
+        "filename": "NfcNci/src/com/android/nfc/NfcService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6623,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:26Z",
+      "side": 1,
+      "message": "构造的 tempTagForMatch 未调用 registerTagObject(tag) 且 cookie 为 0，目标应用对 EXTRA_TAG 进行读写将因 handle/cookie 无效失败；此外匹配后直接 break 跳过了 startPresenceChecking()/disconnect() 及标准 mNfcDispatcher.dispatchTag()，会造成 RF 状态悬空并绕过前台调度与锁屏安全检查。",
+      "revId": "7c3c0135ddab652753b65cd6de1db568316b7147",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a3e759_a645a3fd",
+        "filename": "NfcNci/src/org/avium/nfc/ExtNfcDispatchManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:26Z",
+      "side": 1,
+      "message": "mComponentMap 是非线程安全的 HashMap，主线程 BroadcastReceiver 调用 generateComponentMap() 执行 clear()/put()，而 NfcService 线程并发调用 filterMatchedComponents() 读取，存在并发竞争风险，应改用 ConcurrentHashMap 或原子替换不可变 Map。",
+      "revId": "7c3c0135ddab652753b65cd6de1db568316b7147",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
