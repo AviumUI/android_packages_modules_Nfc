@@ -15,29 +15,43 @@
 -->
 
 <resources>
-    <style name="DialogAlertDayNight" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+    <style name="Base.DialogAlertDayNight" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:colorAccent">@color/materialColorPrimary</item>
+        <item name="android:colorBackground">@color/materialColorSurfaceContainerHigh</item>
+        <item name="android:dialogCornerRadius">28dp</item>
+        <item name="android:dialogPreferredPadding">24dp</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/NfcExpressiveDialogButton.Filled</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/NfcExpressiveDialogButton.Outline</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/NfcExpressiveDialogButton</item>
+    </style>
+
+    <style name="DialogAlertDayNight" parent="Base.DialogAlertDayNight">
         <item name="android:windowMinWidthMajor">80%</item>
         <item name="android:windowMinWidthMinor">80%</item>
     </style>
 
     <style name="TapAgainDayNight" parent="Theme.AppCompat.DayNight">
-        <item name="android:fontFamily">google-sans</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">?android:attr/colorPrimaryDark</item>
-        <item name="android:statusBarColor">?android:attr/colorPrimaryDark</item>
+        <item name="android:colorBackground">@color/materialColorSurfaceContainer</item>
+        <item name="android:windowBackground">@color/materialColorSurfaceContainer</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">?android:attr/colorPrimaryDark</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 
     <style name="BottomSheetDialogStyle" parent="Theme.AppCompat.DayNight.NoActionBar">
-        <item name="android:fontFamily">google-sans</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowTranslucentStatus">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">?android:attr/colorPrimaryDark</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
-
 </resources>

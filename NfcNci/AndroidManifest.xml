@@ -79,7 +79,7 @@
     <application android:name=".NfcApplication"
                  android:icon="@drawable/icon"
                  android:label="@string/app_name"
-                 android:theme="@android:style/Theme.Material.Light"
+                 android:theme="@style/Theme.Nfc.DayNight"
                  android:persistent="true"
                  android:persistentWhenFeatureAvailable="android.hardware.nfc.any"
                  android:restoreAnyVersion="true"
@@ -109,7 +109,7 @@
         />
 
         <activity android:name=".TechListChooserActivity"
-            android:theme="@*android:style/Theme.Dialog.Alert"
+            android:theme="@style/DialogAlertDayNight"
             android:finishOnCloseSystemDialogs="true"
             android:excludeFromRecents="true"
             android:multiprocess="true"
